@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VanVice Verification</title>
+  <style>
+    body {
+      background-color: #0e141b;
+      color: white;
+      font-family: 'Segoe UI', sans-serif;
+      text-align: center;
+      padding-top: 80px;
+    }
+    h1 { color: #6fc1ff; }
+    .verified { color: #00ff88; }
+    .failed { color: #ff4b4b; }
+  </style>
+</head>
+<body>
+  <h1>VanVice Verification</h1>
+  <p id="result">Checking verification...</p>
+
+  <script>
+    const verifiedUsers = ["2549983058"]; // Add your Roblox user IDs here
+    const params = new URLSearchParams(window.location.search);
+    const userId = params.get("userId");
+
+    const result = document.getElementById("result");
+
+    if (!userId) {
+      result.innerHTML = "<h2 class='failed'>⚠ Missing user ID.</h2>";
+    } else if (verifiedUsers.includes(userId)) {
+      result.innerHTML = "<h2 class='verified'>✅ Verified!</h2><p>You are authorized to use VanVice assets.</p>";
+    } else {
+      result.innerHTML = "<h2 class='failed'>❌ Verification Failed</h2><p>You are not authorized to use VanVice assets.</p>";
+    }
+  </script>
+</body>
+</html>
